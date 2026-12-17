@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Anchored sections clear the fixed nav */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+body {
+  @apply bg-minka-paper text-minka-ink font-sans antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #64262f;
+  color: #f4eee3;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #a5713d;
+  outline-offset: 3px;
+}
+
+/* Letterspaced micro-labels, as in Minka's own graphics */
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.32em];
+}
+
+/* Hide scrollbars on the project rail while keeping scrollability */
+.rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
