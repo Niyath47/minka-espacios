@@ -17,4 +17,6 @@ export const BUSINESS = {
 export const waLink = (text) =>
   text ? `${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}` : BUSINESS.whatsapp;
 
-export const IMG = (name) => `/images/minka/${name}`;
+// BASE_URL follows vite `base` ('./'), so images work at root domain and subpaths alike.
+const BASE = import.meta.env.BASE_URL || "/";
+export const IMG = (name) => `${BASE}images/minka/${name}`;
